@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RADCON — Yeraltından Cosplay</title>
+  <meta name="description" content="RADCON, sokak ruhlu bir cosplay markası ve etkinlik serisi. Etkinlikler, biletler, detaylar ve iletişim." />
+  <link rel="icon" href="assets/art-grin.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Bricolage+Grotesque:wght@400;500;700&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" role="dialog" aria-modal="true" aria-label="RADCON yükleniyor">
+    <div class="loader-shutter top" aria-hidden="true"></div>
+    <div class="loader-shutter bottom" aria-hidden="true"></div>
+    <div class="loader-scan" aria-hidden="true"></div>
+
+    <div class="loader-hud" aria-hidden="true">
+      <span class="hud tl">RADCON // S03</span>
+      <span class="hud tr"><i class="rec"></i> CANLI</span>
+      <span class="hud bl">41.0082° K · 28.9784° D</span>
+      <span class="hud br" id="loaderClock">00:00:00</span>
+    </div>
+
+    <div class="loader-core">
+      <div class="loader-logo glitch" aria-hidden="true">
+        <img src="assets/logo.png" alt="" class="g-base" />
+        <img src="assets/logo.png" alt="" class="g-r" />
+        <img src="assets/logo.png" alt="" class="g-b" />
+      </div>
+
+      <p class="loader-msg" id="loaderMsg" aria-live="polite">Boynuzlar takılıyor…</p>
+
+      <div class="loader-bar" aria-hidden="true">
+        <div class="loader-fill" id="loaderFill"></div>
+      </div>
+      <div class="loader-meta">
+        <span>Yükleniyor</span>
+        <strong id="loaderPct">00%</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#home" class="logo" aria-label="RADCON ana sayfa">
+      <img src="assets/logo.png" alt="RADCON" />
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Ana menü">
+      <a href="#home" class="active">Ana Sayfa</a>
+      <a href="#events">Etkinlikler</a>
+      <a href="#details">Detaylar</a>
+      <a href="#about">Hakkımızda</a>
+      <a href="#contact">İletişim</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <main>
+    <!-- ============ ANA SAYFA ============ -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <!-- night sky -->
+        <canvas class="stars" id="stars"></canvas>
+        <div class="nebula"></div>
+        <div class="moon-wrap"><div class="moon"></div></div>
+        <svg class="planet" viewBox="0 0 120 80">
+          <ellipse class="ring-back" cx="60" cy="40" rx="56" ry="14" />
+          <circle class="planet-body" cx="60" cy="40" r="24" />
+          <path class="planet-band" d="M38 34 Q60 30 82 34 M37 44 Q60 49 83 44" />
+          <path class="ring-front" d="M4 40 A56 14 0 0 0 116 40" />
+        </svg>
+        <span class="shooting sh1"></span><span class="shooting sh2"></span><span class="shooting sh3"></span>
+
+        <!-- cartoon skatepark -->
+        <svg class="skatepark" viewBox="0 0 1440 350" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <pattern id="mesh" width="14" height="14" patternUnits="userSpaceOnUse">
+              <path d="M0 0 L14 14 M14 0 L0 14" stroke="#4a3139" stroke-width="1.3" />
+            </pattern>
+            <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f8c66a" stop-opacity=".38" />
+              <stop offset="1" stop-color="#f8c66a" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- chain-link fence -->
+          <g class="fence">
+            <rect x="0" y="62" width="1440" height="60" fill="url(#mesh)" />
+            <path class="fence-rail" d="M0 62 H1440" />
+            <path class="fence-post" d="M120 58 V122 M360 58 V122 M600 58 V122 M840 58 V122 M1080 58 V122 M1320 58 V122" />
+          </g>
+
+          <!-- graffiti wall -->
+          <rect class="wall" x="-10" y="120" width="1460" height="88" />
+          <path class="wall-seam" d="M160 122 V206 M400 122 V206 M640 122 V206 M880 122 V206 M1120 122 V206" />
+          <g class="graffiti">
+            <text x="226" y="180" class="tag t1">RAD</text>
+            <path class="drip d1" d="M248 184 v12 M290 186 v8 M318 184 v14" />
+            <text x="690" y="174" class="tag t2">stay rad</text>
+            <path class="drip d2" d="M712 178 v10 M790 179 v14" />
+            <text x="1062" y="178" class="tag t3">RADCON</text>
+            <path class="drip d3" d="M1080 182 v12 M1150 183 v9 M1196 182 v13" />
+            <text x="560" y="160" class="tag-star">✦</text>
+            <text x="1238" y="150" class="tag-star s-b">✦</text>
+          </g>
+
+          <!-- ground -->
+          <rect class="ground" x="-10" y="206" width="1460" height="150" />
+          <path class="ground-edge" d="M-10 206 H1450" />
+          <path class="crack" d="M300 226 l14 6 l10 -4 l12 8 M940 236 l10 -6 l16 5 M1180 244 l12 4 l8 -6" />
+
+          <!-- left quarter pipe -->
+          <g class="ramp">
+            <path class="deck-rail" d="M8 112 V74 H58 V112" />
+            <path class="ramp-body" d="M0 260 V112 H60 Q60 200 196 207 V260 Z" />
+            <path class="ramp-face" d="M64 118 Q66 194 190 201" />
+            <path class="coping-ink" d="M0 112 H64" /><path class="coping" d="M0 112 H64" />
+          </g>
+
+          <!-- traffic cone -->
+          <g class="cone">
+            <path class="cone-body" d="M318 250 L332 210 L346 250 Z" />
+            <path class="cone-stripe" d="M324 236 H340 L337 227 H327 Z" />
+            <rect class="cone-base" x="310" y="248" width="44" height="9" rx="2" />
+          </g>
+
+          <!-- funbox with grind rail -->
+          <g class="ramp">
+            <path class="ramp-body" d="M420 260 L500 222 H600 L680 260 Z" />
+            <path class="ramp-face" d="M504 228 H596" />
+            <path class="rail-ink" d="M515 222 V204 M585 222 V204 M503 204 H597" />
+            <path class="rail" d="M515 222 V204 M585 222 V204 M503 204 H597" />
+          </g>
+
+          <!-- skateboard lying around -->
+          <g class="board">
+            <rect class="board-deck" x="712" y="243" width="74" height="8" rx="4" />
+            <circle class="board-wheel" cx="726" cy="255" r="4.5" />
+            <circle class="board-wheel" cx="772" cy="255" r="4.5" />
+          </g>
+
+          <!-- flat handrail -->
+          <g class="ramp">
+            <path class="rail-ink" d="M830 252 V226 M930 252 V226 M816 226 H944" />
+            <path class="rail" d="M830 252 V226 M930 252 V226 M816 226 H944" />
+          </g>
+
+          <!-- street lamp -->
+          <g class="lamp">
+            <path class="lamp-glow" d="M1003 56 L1021 56 L1088 236 L936 236 Z" />
+            <rect class="lamp-pole" x="985" y="40" width="8" height="200" />
+            <path class="lamp-arm" d="M993 46 H1012" />
+            <path class="lamp-head" d="M1000 42 H1024 L1020 56 H1004 Z" />
+          </g>
+
+          <!-- kicker -->
+          <g class="ramp">
+            <path class="ramp-body" d="M1050 260 L1146 226 H1158 V260 Z" />
+            <path class="ramp-face" d="M1062 254 L1146 232" />
+          </g>
+
+          <!-- right quarter pipe -->
+          <g class="ramp">
+            <path class="deck-rail" d="M1432 104 V68 H1382 V104" />
+            <path class="ramp-body" d="M1440 260 V104 H1374 Q1374 198 1236 207 V260 Z" />
+            <path class="ramp-face" d="M1370 110 Q1368 192 1242 201" />
+            <path class="coping-ink" d="M1370 104 H1440" /><path class="coping" d="M1370 104 H1440" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-logo">
+            <img src="assets/logo.png" alt="RADCON" />
+          </h1>
+          <p class="hero-tag">Yeraltından <em>cosplay.</em></p>
+          <p class="hero-sub">Sokakta doğdu, sahneye hazır. Kalabalığa karışmak yerine olay çıkarmayı seven cosplayerlar için bir buluşma.</p>
+
+          <div class="hero-actions">
+            <a href="#events" class="btn">Etkinlikleri Gör</a>
+            <a href="#about" class="btn btn-ghost">Biz Kimiz?</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="hero-frame">
+            <img src="assets/art-grin.png" alt="RADCON maskotu: turuncu boynuzlu, üzerinde RADCON yazan sarı gözlüklü karakter" />
+          </div>
+          <span class="hero-sticker">RADCON</span>
+        </div>
+      </div>
+
+      <div class="tape" aria-hidden="true">
+        <div class="tape-track">
+          <span>RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦ RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦ RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦&nbsp;</span>
+          <span>RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦ RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦ RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ETKİNLİKLER ============ -->
+    <section class="section events" id="events">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>Etkinlikler</h2>
+        <p>Yeni sezonun tarihleri hazırlanıyor.</p>
+      </div>
+
+      <div class="soon">
+        <div class="soon-tape" aria-hidden="true">
+          <div class="soon-track"><span>YAKINDA ✦ YAKINDA ✦ YAKINDA ✦ YAKINDA ✦ YAKINDA ✦ YAKINDA ✦ YAKINDA ✦ YAKINDA ✦&nbsp;</span><span>YAKINDA ✦ YAKINDA ✦ YAKINDA ✦ YAKINDA ✦ YAKINDA ✦ YAKINDA ✦ YAKINDA ✦ YAKINDA ✦&nbsp;</span></div>
+        </div>
+
+        <div class="soon-body">
+          <p class="soon-kicker">İstanbul · Bursa</p>
+          <p class="soon-title">Yakında<span class="soon-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+          <p class="soon-text">Tarihler ve mekânlar kesinleştiğinde ilk burada ve sosyal medya hesaplarımızda duyuracağız.</p>
+          <a href="#contact" class="btn">Haberdar Ol</a>
+        </div>
+
+        <img class="soon-art" src="assets/art-tilt.jpg" alt="" aria-hidden="true" />
+      </div>
+    </section>
+
+    <!-- ============ DETAYLAR ============ -->
+    <section class="section details" id="details">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>Detaylar</h2>
+        <p>Etkinliklerimizde seni neler bekliyor, bir de birkaç basit kural.</p>
+      </div>
+
+      <h3 class="sub-title">Etkinlikte Neler Var?</h3>
+      <div class="activities">
+        <article class="activity">
+          <span class="activity-num">01</span>
+          <h4>Cosplay Yarışması</h4>
+          <p>Sahneye çık, kostümünü jüriye göster. Farklı kategoriler ve ödüller seni bekliyor.</p>
+        </article>
+        <article class="activity">
+          <span class="activity-num">02</span>
+          <h4>Super Smash Bros. Turnuvası</h4>
+          <p>Eleme usulü 1v1 turnuva. Kontrolcünü kap, gel.</p>
+        </article>
+        <article class="activity">
+          <span class="activity-num">03</span>
+          <h4>Pokémon TCG Turnuvası</h4>
+          <p>Desteni hazırla. Yeni başlayanlara da açık, tecrübeliler için de çekişmeli.</p>
+        </article>
+        <article class="activity">
+          <span class="activity-num">04</span>
+          <h4>Bilgi Yarışmaları</h4>
+          <p>Anime, oyun ve pop kültür soruları. Takımını kur, bilgini konuştur.</p>
+        </article>
+        <article class="activity">
+          <span class="activity-num">05</span>
+          <h4>Sanatçı &amp; Stant Alanı</h4>
+          <p>Çizerler, el yapımı ürünler, figürler ve merch.</p>
+        </article>
+        <article class="activity">
+          <span class="activity-num">06</span>
+          <h4>Fotoğraf Köşesi</h4>
+          <p>Kostümünü en iyi şekilde gösterebileceğin, ışığı ayarlanmış çekim alanı.</p>
+        </article>
+      </div>
+
+      <div class="faq">
+        <h3 class="sub-title">Kurallar &amp; SSS</h3>
+        <details>
+          <summary>Cosplay yapmak zorunda mıyım?</summary>
+          <p>Hayır. Olduğun gibi gel. Ama uyaralım — bir dahaki sefere kostümle gelmek isteyeceksin.</p>
+        </details>
+        <details>
+          <summary>Prop silahlara izin var mı?</summary>
+          <p>Evet; köpük, plastik ya da işlevsiz oldukları sürece. Tüm proplar kapıda kısa bir kontrolden geçer. Gerçek bıçak ve fırlatılabilir nesne yok.</p>
+        </details>
+        <details>
+          <summary>"Cosplay rıza değildir" ne demek?</summary>
+          <p>Fotoğraf çekmeden önce sor. Dokunmadan önce sor. "Hayır"a saygı göster. Uymayan kişi etkinlikten çıkarılır.</p>
+        </details>
+        <details>
+          <summary>Turnuvalara nasıl katılırım?</summary>
+          <p>Kayıt detaylarını etkinlik tarihleri açıklandığında paylaşacağız. Sorun varsa İletişim kısmından yazabilirsin.</p>
+        </details>
+        <details>
+          <summary>Yaş sınırı var mı?</summary>
+          <p>Etkinliklerimiz her yaşa açık. 14 yaş altı katılımcılar velisiyle gelmeli.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ HAKKIMIZDA ============ -->
+    <section class="section about" id="about">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>Biz Kimiz?</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="lead">Radcon, cosplay kültürünü ve yaratıcı üretimi merkeze alan bağımsız bir etkinlik ve topluluk projesidir. Amacımız; katılımcıların kendilerini rahatça ifade edebilecekleri, emeğin ve yaratıcılığın görünür olduğu düzenli ve keyifli buluşmalar organize etmektir.</p>
+          <p>Etkinliklerimizde kostüm tasarımından sahne performanslarına, stant alanlarından topluluk etkileşimlerine kadar her detayı katılımcı deneyimini önceleyerek planlıyoruz. Radcon, farklı geçmişlerden ve ilgi alanlarından özellikle geek ve alt kültürden insanları ortak bir heyecan etrafında bir araya getiren yaşayan bir platformdur.</p>
+        </div>
+
+        <div class="about-visual">
+          <figure class="poster">
+            <img src="assets/art-full.jpg" alt="RADCON maskotunun tam boy çizimi: kapüşonlu, bol kot pantolonlu, turuncu boynuzlu karakter" />
+            <figcaption>Maskotumuz · <em>tanışın</em></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ İLETİŞİM ============ -->
+    <section class="section contact" id="contact">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>İletişim <span class="scrawl">DM'lere düş</span></h2>
+        <p>Stant, iş birliği, soru ya da sadece merhaba demek için.</p>
+      </div>
+
+      <div class="contact-grid">
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">İsim / Takma Ad</label>
+            <input id="name" name="name" type="text" placeholder="Sana ne diyelim?" required />
+          </div>
+          <div class="field">
+            <label for="email">E-posta</label>
+            <input id="email" name="email" type="email" placeholder="sen@ornek.com" required />
+          </div>
+          <div class="field">
+            <label for="message">Mesaj</label>
+            <textarea id="message" name="message" rows="5" placeholder="Anlat bakalım." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-block">Gönder</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="contact-info">
+          <div class="contact-art">
+            <img src="assets/art-tilt.jpg" alt="RADCON maskotu yan bakışla" />
+          </div>
+          <div class="info-block">
+            <h4>E-posta</h4>
+            <a href="mailto:radiaticonn@gmail.com">radiaticonn@gmail.com</a>
+          </div>
+          <div class="info-block">
+            <h4>Merkez</h4>
+            <p>İstanbul / Bursa</p>
+          </div>
+          <div class="socials">
+            <a href="https://www.instagram.com/radcon.tr/" class="social social-ig" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://discord.gg/hz2tyFksRK" class="social social-dc" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+              <span>Discord</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="logo logo-footer" aria-label="RADCON ana sayfa">
+      <img src="assets/logo.png" alt="RADCON" />
+    </a>
+    <p>© <span id="year"></span> RADCON. Tüm günahlar saklıdır.</p>
+    <a href="#home" class="to-top">Başa dön ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
