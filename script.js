@@ -144,25 +144,94 @@
   );
   document.querySelectorAll("[data-count]").forEach((el) => counter.observe(el));
 
-  // --- Contact form (front-end only for now) ---
+  // --- Contact form: sent through /api/contact (Resend runs on the server, the key never reaches the browser) ---
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
-  form.addEventListener("submit", (e) => {
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitLabel = submitBtn.textContent;
+  const pageLoadedAt = Date.now();
+  let sending = false;
+
+  // Honeypot for bots: invisible to people (off-screen, not focusable); added here so the HTML stays unchanged.
+  const trap = document.createElement("div");
+  trap.setAttribute("aria-hidden", "true");
+  trap.style.cssText = "position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden";
+  trap.innerHTML = '<label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>';
+  form.appendChild(trap);
+
+  const say = (text, kind) => {
+    status.textContent = text;
+    status.className = "form-status" + (kind ? " " + kind : "");
+  };
+  const fieldOf = (name) => form.querySelector(`[name="${name}"]`).closest(".field");
+  const SENT_KEY = "radcon-last-message";
+  const signature = (v) => [v.name, v.email, v.message].join("\n").toLowerCase();
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (sending) return; // second click / Enter while a request is running
+
     let ok = true;
     form.querySelectorAll("[required]").forEach((input) => {
       const valid = input.value.trim() !== "" && (input.type !== "email" || /^\S+@\S+\.\S+$/.test(input.value));
       input.closest(".field").classList.toggle("invalid", !valid);
       if (!valid) ok = false;
     });
-    if (!ok) {
-      status.textContent = "Lütfen işaretli alanları doldur.";
-      status.className = "form-status err";
-      return;
+    if (!ok) return say("Lütfen işaretli alanları doldur.", "err");
+
+    const data = {
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      message: form.elements.message.value.trim(),
+    };
+
+    // Same message already delivered in this tab: do not send it again.
+    try {
+      if (sessionStorage.getItem(SENT_KEY) === signature(data)) return say("Bu mesajı zaten gönderdin, en kısa sürede dönüş yapacağız. ✦", "ok");
+    } catch { /* storage can be blocked: the server de-duplicates as well */ }
+
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.setAttribute("aria-busy", "true");
+    submitBtn.style.cursor = "progress";
+    submitBtn.style.opacity = ".75";
+    submitBtn.textContent = "Gönderiliyor…";
+    say("Mesajın gönderiliyor…");
+
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, website: form.elements.website.value, elapsed: Date.now() - pageLoadedAt }),
+        signal: ctl.signal,
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        say(out.duplicate ? "Bu mesaj zaten bize ulaşmıştı, en kısa sürede dönüş yapacağız. ✦" : "Mesajın ulaştı! En kısa sürede dönüş yapacağız. ✦", "ok");
+        try { sessionStorage.setItem(SENT_KEY, signature(data)); } catch { /* ignore */ }
+        form.reset();
+        form.querySelectorAll(".field.invalid").forEach((f) => f.classList.remove("invalid"));
+      } else if (res.status === 422 && out.errors) {
+        Object.entries(out.errors).forEach(([name, msg]) => {
+          if (form.elements[name]) fieldOf(name).classList.add("invalid");
+          say(msg, "err");
+        });
+      } else {
+        say(out.message || "Mesajın gönderilemedi. Lütfen biraz sonra tekrar dene.", "err");
+      }
+    } catch {
+      say("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.", "err");
+    } finally {
+      clearTimeout(timer);
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute("aria-busy");
+      submitBtn.style.cursor = "";
+      submitBtn.style.opacity = "";
+      submitBtn.textContent = submitLabel;
     }
-    status.textContent = "Mesajın ulaştı! En kısa sürede dönüş yapacağız. ✦";
-    status.className = "form-status ok";
-    form.reset();
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();

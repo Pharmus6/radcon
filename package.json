@@ -5,6 +5,8 @@
   "description": "RADCON static website",
   "scripts": {
     "dev": "npx --yes http-server . -p 5173 -c-1 -o",
-    "start": "npx --yes http-server . -p 5173 -c-1"
+    "start": "npx --yes http-server . -p 5173 -c-1",
+    "dev:api": "node scripts/dev-server.js",
+    "test": "node --test \"tests/**/*.test.js\""
   }
 }
