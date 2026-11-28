@@ -950,53 +950,6 @@ body {
 .socials .social-dc:hover { background: #6d78ff; }
 
 /* =========================================================
-   HERO BACKGROUND — cartoon skatepark
-   ========================================================= */
-.skatepark {
-  position: absolute; left: 0; bottom: 0;
-  width: 100%; height: 350px;
-  z-index: 1;
-  stroke-linejoin: round; stroke-linecap: round;
-}
-.skatepark .fence-rail, .skatepark .fence-post { stroke: #4a3139; stroke-width: 4; fill: none; }
-.skatepark .wall { fill: #1f1317; stroke: #000; stroke-width: 3; }
-.skatepark .wall-seam { stroke: #000; stroke-width: 2; opacity: .5; }
-.skatepark .tag {
-  font-family: "Sedgwick Ave Display", cursive; font-size: 46px;
-  stroke: #000; stroke-width: 5; paint-order: stroke fill;
-  opacity: .8;
-}
-.skatepark .t1 { fill: var(--orange); }
-.skatepark .t2 { fill: var(--sky); font-size: 40px; }
-.skatepark .t3 { fill: var(--gold); font-size: 42px; }
-.skatepark .drip { stroke-width: 3; opacity: .7; }
-.skatepark .d1 { stroke: var(--orange); }
-.skatepark .d2 { stroke: var(--sky); }
-.skatepark .d3 { stroke: var(--gold); }
-.skatepark .tag-star { font-size: 28px; fill: var(--red); stroke: #000; stroke-width: 3; paint-order: stroke fill; }
-.skatepark .tag-star.s-b { fill: var(--sky); }
-.skatepark .ground { fill: #170e11; }
-.skatepark .ground-edge { stroke: #000; stroke-width: 3; }
-.skatepark .crack { stroke: #000; stroke-width: 2; fill: none; opacity: .6; }
-.skatepark .ramp-body { fill: #2c1c22; stroke: #000; stroke-width: 3; }
-.skatepark .ramp-face { stroke: #4a3139; stroke-width: 6; fill: none; }
-.skatepark .deck-rail { stroke: #000; stroke-width: 4; fill: none; }
-.skatepark .coping-ink, .skatepark .rail-ink { stroke: #000; stroke-width: 9; fill: none; }
-.skatepark .coping, .skatepark .rail { stroke: #b9b2aa; stroke-width: 4; fill: none; }
-.skatepark .cone-body { fill: var(--orange); stroke: #000; stroke-width: 3; }
-.skatepark .cone-stripe { fill: var(--cream); }
-.skatepark .cone-base { fill: var(--orange); stroke: #000; stroke-width: 3; }
-.skatepark .board { transform: rotate(-4deg); transform-origin: 750px 250px; }
-.skatepark .board-deck { fill: var(--red); stroke: #000; stroke-width: 3; }
-.skatepark .board-wheel { fill: var(--cream); stroke: #000; stroke-width: 2.5; }
-.skatepark .lamp-glow { fill: url(#lampGlow); animation: lampFlicker 6s steps(1) infinite; }
-.skatepark .lamp-pole, .skatepark .lamp-head { fill: #0d0709; stroke: #000; stroke-width: 2.5; }
-.skatepark .lamp-arm { stroke: #000; stroke-width: 5; }
-@keyframes lampFlicker { 0%, 100% { opacity: 1; } 62% { opacity: 1; } 63% { opacity: .3; } 64% { opacity: 1; } 66% { opacity: .5; } 67% { opacity: 1; } }
-
-@media (max-width: 860px) { .skatepark { height: 270px; } }
-
-/* =========================================================
    INTRO ANIMATION — auto-enter, no button
    ========================================================= */
 /* logo slams in instead of flickering on */
@@ -1032,22 +985,15 @@ body {
 .loader.leaving .loader-slash { animation-delay: .1s; }
 
 /* hero builds itself in after the split */
-.hero-copy > *, .hero-art, .skatepark {
+.hero-copy > * {
   transition: opacity .7s ease, transform .8s cubic-bezier(.2, .9, .3, 1);
 }
 .hero-copy > :nth-child(1) { transition-delay: .55s; }
 .hero-copy > :nth-child(2) { transition-delay: .68s; }
 .hero-copy > :nth-child(3) { transition-delay: .78s; }
 .hero-copy > :nth-child(4) { transition-delay: .88s; }
-.hero-art { transition-delay: .6s; }
-.skatepark { transition-delay: .45s; }
 body.is-loading .hero-copy > * { opacity: 0; transform: translateY(30px); }
-body.is-loading .hero-art { opacity: 0; transform: translateX(80px) rotate(6deg); }
-body.is-loading .skatepark { opacity: 0; transform: translateY(60px); }
 
-/* keep hero content clear of the skatepark scene */
-.hero { padding-bottom: 290px; }
-@media (max-width: 860px) { .hero { padding-bottom: 230px; } }
 
 /* =========================================================
    BLACK NIGHT LAYER
@@ -1137,62 +1083,6 @@ body {
   animation: nebulaDrift 30s ease-in-out infinite alternate;
 }
 @keyframes nebulaDrift { to { transform: translate(3%, 2%) scale(1.08); } }
-
-.moon-wrap {
-  position: absolute; top: 11%; left: 47%;
-  width: clamp(70px, 8vw, 120px); aspect-ratio: 1;
-  filter: drop-shadow(0 0 28px rgba(248, 230, 190, .45));
-}
-.moon {
-  width: 100%; height: 100%; border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 58%, rgba(0, 0, 0, .12) 0 9%, transparent 10%),
-    radial-gradient(circle at 26% 34%, rgba(0, 0, 0, .1) 0 6%, transparent 7%),
-    radial-gradient(circle at 40% 40%, #fff7de, #ecdcb4 60%, #cbb684);
-  -webkit-mask: radial-gradient(circle at 72% 34%, transparent 41%, #000 42%);
-          mask: radial-gradient(circle at 72% 34%, transparent 41%, #000 42%);
-}
-.planet { position: absolute; top: 15%; right: 4%; width: clamp(60px, 7vw, 110px); opacity: .9; animation: bob 7s ease-in-out infinite; }
-.planet .ring-back { fill: none; stroke: #6f6aa8; stroke-width: 3; opacity: .55; }
-.planet .ring-front { fill: none; stroke: #b9b2ff; stroke-width: 3.5; }
-.planet .planet-body { fill: #3a49a8; stroke: #000; stroke-width: 2.5; }
-.planet .planet-band { fill: none; stroke: #5e72d6; stroke-width: 3; }
-@keyframes bob { 50% { transform: translateY(-8px); } }
-
-.shooting {
-  position: absolute; top: 8%; left: 70%;
-  width: 140px; height: 2px;
-  background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0));
-  border-radius: 2px;
-  opacity: 0;
-  transform: rotate(-28deg);
-  animation: shoot 9s linear infinite;
-}
-.shooting::before { content: ""; position: absolute; left: -2px; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff; }
-.sh2 { top: 4%; left: 35%; animation-delay: 3.4s; animation-duration: 11s; }
-.sh3 { top: 20%; left: 88%; animation-delay: 6.8s; animation-duration: 13s; }
-@keyframes shoot {
-  0% { opacity: 0; translate: 0 0; }
-  2% { opacity: 1; }
-  8% { opacity: 0; translate: -420px 220px; }
-  100% { opacity: 0; translate: -420px 220px; }
-}
-
-.hero-art::before { background: radial-gradient(circle, rgba(107, 79, 216, .3), transparent 65%); }
-/* soft top + bottom fade so the flat-cropped top of the drawing melts into the sky */
-.hero-frame {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%);
-}
-
-/* skatepark in neutral night tones */
-.skatepark .fence-rail, .skatepark .fence-post { stroke: #2c2c33; }
-.skatepark .wall { fill: #121215; }
-.skatepark .ground { fill: #0b0b0d; }
-.skatepark .ramp-body { fill: #1b1b20; }
-.skatepark .ramp-face { stroke: #33333b; }
-.skatepark .board-deck { fill: var(--orange); }
-#mesh path { stroke: #2b2b31; }
 
 /* ---------- scroll progress ---------- */
 .scroll-progress {
@@ -1350,3 +1240,177 @@ body {
 .poster { grid-row: auto; max-width: 320px; }
 .about .lead { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.55; }
 .about-copy > p:not(.lead) { font-size: 1.05rem; line-height: 1.75; color: #b9b9c0; }
+
+/* =========================================================
+   HERO — event poster: copy on top, live night skatepark below
+   The scene lives in its own box (.stage) so it never runs
+   under the text, at any screen size.
+   ========================================================= */
+.hero {
+  display: flex; flex-direction: column; align-items: stretch;
+  min-height: 100svh;
+  padding: 92px clamp(1rem, 4vw, 3rem) 0;
+  cursor: crosshair;
+}
+.hero a, .hero button { cursor: pointer; }
+.hero-inner { display: block; width: 100%; max-width: 860px; margin: 0 auto; text-align: center; }
+.hero-copy { display: flex; flex-direction: column; align-items: center; }
+.hero-logo { display: flex; justify-content: center; margin: .2rem 0 .1rem; }
+.hero-logo img { width: auto; height: clamp(96px, 17vh, 200px); max-width: 100%; }
+.hero-sub { margin-inline: auto; max-width: 64ch; }
+.hero-actions { justify-content: center; margin-top: 1.2rem; }
+
+.floor-glow {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 55%;
+  background: radial-gradient(70% 95% at 50% 100%, rgba(236, 90, 30, .24), rgba(107, 79, 216, .12) 45%, transparent 72%);
+}
+
+.stage {
+  position: relative; z-index: 1;
+  flex: 1 1 auto;
+  min-height: clamp(220px, 36vh, 600px);
+  margin: .4rem calc(-1 * clamp(1rem, 4vw, 3rem)) 0;
+}
+.park {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: visible;
+  transition: opacity .8s ease .3s, transform 1s cubic-bezier(.2, .9, .3, 1) .3s;
+}
+body.is-loading .park { opacity: 0; transform: translateY(70px); }
+
+.shutter { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; }
+.shutter.go { animation: shutter .4s ease-out; }
+@keyframes shutter { 0% { opacity: .45; } 100% { opacity: 0; } }
+
+/* city + billboard */
+.park .bld { fill: #0c0c15; }
+.park .bld.roof { fill: #0e0e18; stroke: #1a1a26; stroke-width: 2; }
+.park .win { fill: #f8c66a; opacity: .55; }
+.park .win.b { fill: #7ea6f4; opacity: .5; }
+.park .bb-leg { stroke: #1c1c26; stroke-width: 10; }
+.park .bb-frame { fill: #15151d; stroke: #000; stroke-width: 4; }
+.park .bb-face { fill: #1d2a6b; }
+.park .bb-sun { fill: url(#bbBack); }
+.park .bb-lampbar, .park .bb-lamp { stroke: #2a2a33; stroke-width: 6; stroke-linecap: round; }
+.park .bb-light { fill: #fff3cf; opacity: .12; }
+.park .bb-sticker rect { fill: #f8c66a; stroke: #000; stroke-width: 3; }
+.park .bb-sticker text { font-family: "Sedgwick Ave Display", cursive; font-size: 26px; fill: #000; }
+
+/* floodlights (no blur, no blend mode: cheap to rotate every frame) */
+.park .pole-bar { fill: #15151b; stroke: #000; stroke-width: 2; }
+.park .pole-arm { stroke: #15151b; stroke-width: 7; }
+.park .pole-lamp { fill: #2b2b34; stroke: #000; stroke-width: 2; }
+.park .pole-lens { fill: #fff3c4; }
+.park .beam { fill: url(#beamGrad); }
+.park .beam-soft { fill: url(#beamSoft); }
+
+/* halfpipe */
+.park .ramp-body { fill: url(#wood); stroke: #000; stroke-width: 4; stroke-linejoin: round; }
+.park .ramp-planks { fill: url(#planks); }
+.park .ramp-surf { fill: none; stroke: #8a6a4c; stroke-width: 7; stroke-linejoin: round; }
+.park .ramp-shine { fill: none; stroke: rgba(255, 214, 160, .28); stroke-width: 2; }
+.park .brace { stroke: rgba(0, 0, 0, .45); stroke-width: 5; }
+.park .deck { fill: #4a3626; stroke: #000; stroke-width: 2; }
+.park .rail { fill: none; stroke: #b9b2aa; stroke-width: 4; stroke-linecap: round; }
+.park .coping { fill: #d8d1c8; stroke: #000; stroke-width: 2; }
+.park .tag { font-family: "Sedgwick Ave Display", cursive; font-size: 58px; stroke: #000; stroke-width: 5; paint-order: stroke fill; }
+.park .t1 { fill: var(--orange); }
+.park .t2 { fill: var(--sky); }
+.park .base-label { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 11px; letter-spacing: .3em; fill: rgba(244, 236, 226, .45); }
+.park .ground { fill: #09090b; }
+.park .ground-line { stroke: #000; stroke-width: 3; }
+
+/* bunting + banner */
+.park .rope { fill: none; stroke: #cfc6b8; stroke-width: 2; }
+.park .flag {
+  stroke: #000; stroke-width: 1.5;
+  transform-box: fill-box; transform-origin: 50% 0;
+  animation: flagSway 2.4s ease-in-out infinite alternate;
+}
+@keyframes flagSway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.park .banner { transform-box: fill-box; transform-origin: 50% 0; animation: bannerSway 3.2s ease-in-out infinite alternate; }
+@keyframes bannerSway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.park .banner path { stroke: #cfc6b8; stroke-width: 2; }
+.park .banner rect { fill: var(--cream); stroke: #000; stroke-width: 3; }
+.park .banner text { font-family: "Sedgwick Ave Display", cursive; font-size: 34px; fill: #0b0b0c; }
+
+/* skater (mini mascot) */
+.park .sk-leg { fill: none; stroke: #34489a; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.park .sk-torso { fill: none; stroke: #4a4a5a; stroke-width: 12; stroke-linecap: round; }
+.park .sk-arm { fill: none; stroke: #4a4a5a; stroke-width: 6; stroke-linecap: round; }
+.park .sk-horn { fill: #ec5a1e; stroke: #000; stroke-width: 1.5; stroke-linejoin: round; }
+.park .sk-head { fill: #a3a3ad; stroke: #000; stroke-width: 2; }
+.park .sk-hair { fill: #111; }
+.park .sk-glasses { fill: #f8c66a; stroke: #000; stroke-width: 1; }
+.park .sk-board { fill: #ec5a1e; stroke: #000; stroke-width: 2; }
+.park .sk-wheel { fill: #f4ece2; stroke: #000; stroke-width: 1.5; }
+
+/* skate cam */
+.park .cam path { fill: none; stroke: rgba(248, 198, 106, .95); stroke-width: 3; }
+.park .cam circle { fill: #ff3b2f; animation: pulse 1s steps(2) infinite; }
+.park .cam text { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .14em; fill: rgba(248, 198, 106, .95); }
+
+/* crowd + flashes */
+.park .stick { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; }
+.park .stick-glow { fill: none; stroke: currentColor; stroke-width: 15; stroke-linecap: round; opacity: .3; }
+.park .phone { fill: #e4eeff; }
+.park .phone-glow { fill: #9fc0ff; opacity: .35; }
+.park .flash { transform-box: fill-box; transform-origin: center; animation: flashPop .45s ease-out forwards; }
+.park .flash-star { stroke: #fff; stroke-width: 2; opacity: .95; }
+@keyframes flashPop { 0% { transform: scale(.2); opacity: 0; } 16% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* lighter work for the page as a whole */
+.grain { will-change: transform; }
+
+@media (max-width: 700px) {
+  .hero { padding-top: 92px; }
+  .hero-logo img { height: auto; width: min(100%, 280px); }
+  .hero-sub { font-size: .95rem; margin-top: .6rem; }
+  .hero-actions { margin-top: 1rem; gap: .7rem; }
+  .hero-actions .btn { padding: .8rem 1rem; font-size: .7rem; }
+  .hero { min-height: auto; }
+  .stage { flex: none; min-height: 0; aspect-ratio: 1460 / 640; margin-top: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .park .flag, .park .banner, .park .cam circle, .shutter.go { animation: none; }
+}
+
+/* intrinsic sizes on <img> must not stretch them */
+.poster img, .contact-art img, .soon-art { height: auto; }
+
+/* =========================================================
+   MOBILE HARDENING
+   - the page can never be panned sideways on a phone
+   - the film grain is screen-sized (it used to be 160% wide, which some
+     mobile browsers treat as page overflow) and moves by background-position
+   ========================================================= */
+html, body { max-width: 100%; overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
+html, body { touch-action: pan-y pinch-zoom; }
+
+.grain { inset: 0; width: 100%; height: 100%; will-change: auto; animation: grainShift .9s steps(6) infinite; }
+@keyframes grainShift {
+  0%, 100% { background-position: 0 0; }
+  20% { background-position: -40px 30px; }
+  40% { background-position: 30px -50px; }
+  60% { background-position: -20px -20px; }
+  80% { background-position: 50px 40px; }
+}
+
+@media (max-width: 860px) {
+  .grain { animation: none; opacity: .03; }
+  .nav { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+}
+@media (hover: none) {
+  .hero { cursor: auto; }
+}
+
+@media (max-width: 700px) {
+  .section { padding-block: 4.5rem; }
+  .section-head { margin-bottom: 2rem; }
+}
+
+/* tablets in portrait share the phone scene (whole pipe, sized by its aspect ratio) */
+@media (max-width: 900px) {
+  .hero { min-height: auto; }
+  .stage { flex: none; min-height: 0; aspect-ratio: 1460 / 640; margin-top: 1.4rem; }
+}

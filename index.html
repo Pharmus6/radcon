@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RADCON — Yeraltından Cosplay</title>
   <meta name="description" content="RADCON, sokak ruhlu bir cosplay markası ve etkinlik serisi. Etkinlikler, biletler, detaylar ve iletişim." />
-  <link rel="icon" href="assets/art-grin.jpg" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Bricolage+Grotesque:wght@400;500;700&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet" />
@@ -29,9 +29,9 @@
 
     <div class="loader-core">
       <div class="loader-logo glitch" aria-hidden="true">
-        <img src="assets/logo.png" alt="" class="g-base" />
-        <img src="assets/logo.png" alt="" class="g-r" />
-        <img src="assets/logo.png" alt="" class="g-b" />
+        <img src="assets/logo.webp" alt="" class="g-base" />
+        <img src="assets/logo.webp" alt="" class="g-r" />
+        <img src="assets/logo.webp" alt="" class="g-b" />
       </div>
 
       <p class="loader-msg" id="loaderMsg" aria-live="polite">Boynuzlar takılıyor…</p>
@@ -49,7 +49,7 @@
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a href="#home" class="logo" aria-label="RADCON ana sayfa">
-      <img src="assets/logo.png" alt="RADCON" />
+      <img src="assets/logo.webp" alt="RADCON" />
     </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Ana menü">
@@ -69,121 +69,17 @@
   <main>
     <!-- ============ ANA SAYFA ============ -->
     <section class="hero" id="home">
+      <!-- night sky (decorative) -->
       <div class="hero-bg" aria-hidden="true">
-        <!-- night sky -->
         <canvas class="stars" id="stars"></canvas>
         <div class="nebula"></div>
-        <div class="moon-wrap"><div class="moon"></div></div>
-        <svg class="planet" viewBox="0 0 120 80">
-          <ellipse class="ring-back" cx="60" cy="40" rx="56" ry="14" />
-          <circle class="planet-body" cx="60" cy="40" r="24" />
-          <path class="planet-band" d="M38 34 Q60 30 82 34 M37 44 Q60 49 83 44" />
-          <path class="ring-front" d="M4 40 A56 14 0 0 0 116 40" />
-        </svg>
-        <span class="shooting sh1"></span><span class="shooting sh2"></span><span class="shooting sh3"></span>
-
-        <!-- cartoon skatepark -->
-        <svg class="skatepark" viewBox="0 0 1440 350" preserveAspectRatio="xMidYMax slice">
-          <defs>
-            <pattern id="mesh" width="14" height="14" patternUnits="userSpaceOnUse">
-              <path d="M0 0 L14 14 M14 0 L0 14" stroke="#4a3139" stroke-width="1.3" />
-            </pattern>
-            <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#f8c66a" stop-opacity=".38" />
-              <stop offset="1" stop-color="#f8c66a" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-
-          <!-- chain-link fence -->
-          <g class="fence">
-            <rect x="0" y="62" width="1440" height="60" fill="url(#mesh)" />
-            <path class="fence-rail" d="M0 62 H1440" />
-            <path class="fence-post" d="M120 58 V122 M360 58 V122 M600 58 V122 M840 58 V122 M1080 58 V122 M1320 58 V122" />
-          </g>
-
-          <!-- graffiti wall -->
-          <rect class="wall" x="-10" y="120" width="1460" height="88" />
-          <path class="wall-seam" d="M160 122 V206 M400 122 V206 M640 122 V206 M880 122 V206 M1120 122 V206" />
-          <g class="graffiti">
-            <text x="226" y="180" class="tag t1">RAD</text>
-            <path class="drip d1" d="M248 184 v12 M290 186 v8 M318 184 v14" />
-            <text x="690" y="174" class="tag t2">stay rad</text>
-            <path class="drip d2" d="M712 178 v10 M790 179 v14" />
-            <text x="1062" y="178" class="tag t3">RADCON</text>
-            <path class="drip d3" d="M1080 182 v12 M1150 183 v9 M1196 182 v13" />
-            <text x="560" y="160" class="tag-star">✦</text>
-            <text x="1238" y="150" class="tag-star s-b">✦</text>
-          </g>
-
-          <!-- ground -->
-          <rect class="ground" x="-10" y="206" width="1460" height="150" />
-          <path class="ground-edge" d="M-10 206 H1450" />
-          <path class="crack" d="M300 226 l14 6 l10 -4 l12 8 M940 236 l10 -6 l16 5 M1180 244 l12 4 l8 -6" />
-
-          <!-- left quarter pipe -->
-          <g class="ramp">
-            <path class="deck-rail" d="M8 112 V74 H58 V112" />
-            <path class="ramp-body" d="M0 260 V112 H60 Q60 200 196 207 V260 Z" />
-            <path class="ramp-face" d="M64 118 Q66 194 190 201" />
-            <path class="coping-ink" d="M0 112 H64" /><path class="coping" d="M0 112 H64" />
-          </g>
-
-          <!-- traffic cone -->
-          <g class="cone">
-            <path class="cone-body" d="M318 250 L332 210 L346 250 Z" />
-            <path class="cone-stripe" d="M324 236 H340 L337 227 H327 Z" />
-            <rect class="cone-base" x="310" y="248" width="44" height="9" rx="2" />
-          </g>
-
-          <!-- funbox with grind rail -->
-          <g class="ramp">
-            <path class="ramp-body" d="M420 260 L500 222 H600 L680 260 Z" />
-            <path class="ramp-face" d="M504 228 H596" />
-            <path class="rail-ink" d="M515 222 V204 M585 222 V204 M503 204 H597" />
-            <path class="rail" d="M515 222 V204 M585 222 V204 M503 204 H597" />
-          </g>
-
-          <!-- skateboard lying around -->
-          <g class="board">
-            <rect class="board-deck" x="712" y="243" width="74" height="8" rx="4" />
-            <circle class="board-wheel" cx="726" cy="255" r="4.5" />
-            <circle class="board-wheel" cx="772" cy="255" r="4.5" />
-          </g>
-
-          <!-- flat handrail -->
-          <g class="ramp">
-            <path class="rail-ink" d="M830 252 V226 M930 252 V226 M816 226 H944" />
-            <path class="rail" d="M830 252 V226 M930 252 V226 M816 226 H944" />
-          </g>
-
-          <!-- street lamp -->
-          <g class="lamp">
-            <path class="lamp-glow" d="M1003 56 L1021 56 L1088 236 L936 236 Z" />
-            <rect class="lamp-pole" x="985" y="40" width="8" height="200" />
-            <path class="lamp-arm" d="M993 46 H1012" />
-            <path class="lamp-head" d="M1000 42 H1024 L1020 56 H1004 Z" />
-          </g>
-
-          <!-- kicker -->
-          <g class="ramp">
-            <path class="ramp-body" d="M1050 260 L1146 226 H1158 V260 Z" />
-            <path class="ramp-face" d="M1062 254 L1146 232" />
-          </g>
-
-          <!-- right quarter pipe -->
-          <g class="ramp">
-            <path class="deck-rail" d="M1432 104 V68 H1382 V104" />
-            <path class="ramp-body" d="M1440 260 V104 H1374 Q1374 198 1236 207 V260 Z" />
-            <path class="ramp-face" d="M1370 110 Q1368 192 1242 201" />
-            <path class="coping-ink" d="M1370 104 H1440" /><path class="coping" d="M1370 104 H1440" />
-          </g>
-        </svg>
+        <div class="floor-glow"></div>
       </div>
 
       <div class="hero-inner">
         <div class="hero-copy">
           <h1 class="hero-logo">
-            <img src="assets/logo.png" alt="RADCON" />
+            <img src="assets/logo.webp" width="900" height="454" alt="RADCON" fetchpriority="high" />
           </h1>
           <p class="hero-tag">Yeraltından <em>cosplay.</em></p>
           <p class="hero-sub">Sokakta doğdu, sahneye hazır. Kalabalığa karışmak yerine olay çıkarmayı seven cosplayerlar için bir buluşma.</p>
@@ -193,21 +89,13 @@
             <a href="#about" class="btn btn-ghost">Biz Kimiz?</a>
           </div>
         </div>
-
-        <div class="hero-art">
-          <div class="hero-frame">
-            <img src="assets/art-grin.png" alt="RADCON maskotu: turuncu boynuzlu, üzerinde RADCON yazan sarı gözlüklü karakter" />
-          </div>
-          <span class="hero-sticker">RADCON</span>
-        </div>
       </div>
 
-      <div class="tape" aria-hidden="true">
-        <div class="tape-track">
-          <span>RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦ RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦ RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦&nbsp;</span>
-          <span>RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦ RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦ RAD KAL ✦ YÜKSEK SESLE GİYİN ✦ AZİZLER GİREMEZ ✦&nbsp;</span>
-        </div>
+      <!-- live night skatepark, drawn by script.js -->
+      <div class="stage" aria-hidden="true">
+        <svg class="park" id="park" viewBox="0 0 1600 670" preserveAspectRatio="xMidYMax meet"></svg>
       </div>
+      <div class="shutter" id="shutter" aria-hidden="true"></div>
     </section>
 
     <!-- ============ ETKİNLİKLER ============ -->
@@ -230,7 +118,7 @@
           <a href="#contact" class="btn">Haberdar Ol</a>
         </div>
 
-        <img class="soon-art" src="assets/art-tilt.jpg" alt="" aria-hidden="true" />
+        <img class="soon-art" src="assets/art-tilt.webp" width="560" height="560" loading="lazy" decoding="async" alt="" aria-hidden="true" />
       </div>
     </section>
 
@@ -316,7 +204,7 @@
 
         <div class="about-visual">
           <figure class="poster">
-            <img src="assets/art-full.jpg" alt="RADCON maskotunun tam boy çizimi: kapüşonlu, bol kot pantolonlu, turuncu boynuzlu karakter" />
+            <img src="assets/art-full.webp" width="640" height="1202" loading="lazy" decoding="async" alt="RADCON maskotunun tam boy çizimi: kapüşonlu, bol kot pantolonlu, turuncu boynuzlu karakter" />
             <figcaption>Maskotumuz · <em>tanışın</em></figcaption>
           </figure>
         </div>
@@ -351,7 +239,7 @@
 
         <aside class="contact-info">
           <div class="contact-art">
-            <img src="assets/art-tilt.jpg" alt="RADCON maskotu yan bakışla" />
+            <img src="assets/art-tilt.webp" width="560" height="560" loading="lazy" decoding="async" alt="RADCON maskotu yan bakışla" />
           </div>
           <div class="info-block">
             <h4>E-posta</h4>
@@ -378,7 +266,7 @@
 
   <footer class="footer">
     <a href="#home" class="logo logo-footer" aria-label="RADCON ana sayfa">
-      <img src="assets/logo.png" alt="RADCON" />
+      <img src="assets/logo.webp" alt="RADCON" />
     </a>
     <p>© <span id="year"></span> RADCON. Tüm günahlar saklıdır.</p>
     <a href="#home" class="to-top">Başa dön ↑</a>
